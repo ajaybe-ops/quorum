@@ -142,6 +142,8 @@ $ npm test
 ✔ 12 tests passed
 ```
 
+**Lighthouse** on the deployed demo: Accessibility **100** · Best Practices **100** · SEO **100**.
+
 ## Use the simulator as a library
 
 The core is plain ES modules with no browser dependencies:
