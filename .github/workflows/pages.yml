@@ -47,11 +47,9 @@ jobs:
           test -f _site/assets/og.png
           find _site -type f | sort
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
+      # The Pages site is enabled with `build_type: workflow` during repository
+      # setup, so no configure step is needed here. `deploy-pages` publishes the
+      # artifact and reports the live URL.
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
