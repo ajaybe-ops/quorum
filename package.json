@@ -1,0 +1,30 @@
+{
+  "name": "quorum",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A deterministic Raft consensus lab you can watch, break, and inspect in the browser.",
+  "homepage": "https://ajaybe-ops.github.io/quorum/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ajaybe-ops/quorum.git"
+  },
+  "license": "MIT",
+  "author": "Ajay Krishna M.",
+  "keywords": [
+    "raft",
+    "consensus",
+    "distributed-systems",
+    "visualization",
+    "simulation"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:watch": "node --test --watch",
+    "serve": "node scripts/serve.mjs",
+    "check": "node --check src/core/prng.js && node --check src/core/raft.js && node --check src/sim/simulator.js && node --check src/sim/scenarios.js && node --check src/ui/app.js && node --check scripts/serve.mjs"
+  }
+}

@@ -1,0 +1,57 @@
+name: Feature request
+description: Suggest a scenario, a control, or a protocol improvement
+title: '[feature] '
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        QUORUM stays small on purpose: no build step, no dependencies, and a pure core.
+        Ideas that add a scenario, an invariant, or a clearer way to explain Raft fit best.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the gap or the confusion, not just the feature.
+      placeholder: It is hard to see why a rejoining node truncates its log.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      placeholder: Add a scenario that partitions the leader, proposes entries, then heals.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - New scenario / fault
+        - UI or visualization
+        - Raft core behaviour
+        - Documentation
+        - Testing
+        - Tooling / CI
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any other approach, and why it is worse.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: This can be done without runtime dependencies or a build step.
+          required: true

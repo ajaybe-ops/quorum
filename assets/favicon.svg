@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="QUORUM">
+  <defs>
+    <linearGradient id="fav" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67e8f9" />
+      <stop offset="0.55" stop-color="#a78bfa" />
+      <stop offset="1" stop-color="#fbbf24" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#06090f" />
+  <path d="M32 8.5 51 19.4v21.2L32 51.5 13 40.6V19.4Z" fill="none" stroke="url(#fav)" stroke-width="3.4" stroke-linejoin="round" />
+  <path d="M32 21 22 39m10-18 10 18M22 39h20" stroke="url(#fav)" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+  <circle cx="32" cy="21" r="4.6" fill="#fbbf24" />
+  <circle cx="22" cy="39" r="4.6" fill="#22d3ee" />
+  <circle cx="42" cy="39" r="4.6" fill="#a78bfa" />
+</svg>

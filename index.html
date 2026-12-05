@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QUORUM — a deterministic Raft consensus lab</title>
+    <meta
+      name="description"
+      content="Watch leader elections, log replication, network partitions and recovery in a real Raft implementation. Seeded, deterministic, zero dependencies."
+    />
+    <meta name="theme-color" content="#06090f" />
+    <meta property="og:title" content="QUORUM — a deterministic Raft consensus lab" />
+    <meta
+      property="og:description"
+      content="Elections, replication, partitions, crashes and recovery — a real Raft implementation you can pause, step through, and break."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ajaybe-ops.github.io/quorum/" />
+    <meta property="og:image" content="https://ajaybe-ops.github.io/quorum/assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="QUORUM home">
+        <img src="assets/logo.svg" alt="" width="28" height="28" />
+        <span>QUORUM</span>
+      </a>
+      <nav>
+        <a href="#lab">Lab</a>
+        <a href="#how">How it works</a>
+        <a href="https://github.com/ajaybe-ops/quorum/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+        <a class="gh" href="https://github.com/ajaybe-ops/quorum">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="eyebrow"><span class="pulse"></span> deterministic raft lab</div>
+        <h1>Watch a distributed system <span class="grad">agree.</span></h1>
+        <p class="lede">
+          Leader elections, log replication, network partitions, crashes and recovery — a real
+          Raft implementation you can pause, step through, and break. Same seed, same run, every
+          time.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#lab">Open the lab</a>
+          <a class="btn ghost" href="https://github.com/ajaybe-ops/quorum/blob/main/docs/ARCHITECTURE.md">Read the architecture</a>
+        </div>
+        <ul class="pill-row" aria-label="Project properties">
+          <li>real Raft</li>
+          <li>seeded &amp; deterministic</li>
+          <li>zero dependencies</li>
+          <li>12 tests</li>
+        </ul>
+      </section>
+
+      <section id="lab" class="lab" aria-label="Interactive Raft lab">
+        <div class="stage panel">
+          <div class="stage-hud" aria-live="off">
+            <span class="hud-item"><b id="hudTerm">0</b><small>term</small></span>
+            <span class="hud-item"><b id="hudLeader">—</b><small>leader</small></span>
+            <span class="hud-item"><b id="hudCommitted">0</b><small>committed</small></span>
+            <span class="hud-item"><b id="hudAlive">5/5</b><small>alive</small></span>
+            <span class="hud-item"><b id="hudDropped">0%</b><small>dropped</small></span>
+          </div>
+
+          <canvas id="cluster" aria-label="Animated Raft cluster; click a node to inspect it"></canvas>
+          <p id="scenarioNote" class="stage-note"></p>
+
+          <div class="transport" role="toolbar" aria-label="Playback controls">
+            <button id="btnPlay" class="btn icon" type="button" aria-label="Pause">❚❚</button>
+            <button id="btnStep" class="btn icon" type="button" aria-label="Step 120 ms">⏭</button>
+            <button id="btnReset" class="btn icon" type="button" aria-label="Restart">↻</button>
+            <div class="speed" role="group" aria-label="Simulation speed">
+              <button type="button" data-speed="0.5">0.5×</button>
+              <button type="button" data-speed="1" class="active">1×</button>
+              <button type="button" data-speed="2">2×</button>
+              <button type="button" data-speed="4">4×</button>
+            </div>
+            <button id="btnAppend" class="btn primary sm" type="button">＋ Append entry</button>
+            <button id="btnAuto" class="btn ghost sm" type="button">Auto traffic: off</button>
+          </div>
+        </div>
+
+        <aside class="side">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Break it</h2>
+              <span class="hint">scenario</span>
+            </div>
+            <div id="scenarios" class="scenario-grid"></div>
+          </section>
+
+          <section class="panel inspector-panel">
+            <div class="panel-head">
+              <h2>Inspector</h2>
+              <span class="hint" id="inspectorHint">click a node</span>
+            </div>
+            <div id="inspector" class="inspector"></div>
+          </section>
+
+          <section class="panel log-panel">
+            <div class="panel-head">
+              <h2>Event log</h2>
+              <span class="live"><i></i>live</span>
+            </div>
+            <div id="log" class="log" aria-live="polite"></div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="panel timeline-panel">
+        <div class="panel-head">
+          <h2>Term timeline</h2>
+          <span class="hint">who led, when</span>
+        </div>
+        <div id="timeline" class="timeline"></div>
+        <div class="legend" aria-hidden="true">
+          <span><i style="--c: #22d3ee"></i>n1</span>
+          <span><i style="--c: #a78bfa"></i>n2</span>
+          <span><i style="--c: #fbbf24"></i>n3</span>
+          <span><i style="--c: #34d399"></i>n4</span>
+          <span><i style="--c: #fb7185"></i>n5</span>
+        </div>
+      </section>
+
+      <section id="how" class="how">
+        <h2>Small algorithm. Big consequences.</h2>
+        <div class="cards">
+          <article class="card">
+            <span class="card-icon">◎</span>
+            <h3>Real Raft, not a cartoon</h3>
+            <p>
+              Terms, votes, log matching, commitment by quorum — the animation is a view over the
+              actual state machine in <code>src/core/raft.js</code>, not a scripted video.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-icon">⌁</span>
+            <h3>Deterministic by design</h3>
+            <p>
+              A seeded PRNG, a fixed 10&nbsp;ms tick and explicit message delays make every run
+              reproducible. Export a seed, replay a bug, write a test for it.
+            </p>
+          </article>
+          <article class="card">
+            <span class="card-icon">⌕</span>
+            <h3>Every number is inspectable</h3>
+            <p>
+              Click any node to see its term, vote, commit index and raw log. Cut the network and
+              watch a minority leader fail to commit — then step down on heal.
+            </p>
+          </article>
+        </div>
+
+        <div class="invariants">
+          <h3>Invariants under test</h3>
+          <ul>
+            <li><b>Election safety</b> — at most one leader per term.</li>
+            <li><b>Leader completeness</b> — committed entries survive leader changes.</li>
+            <li><b>Log matching</b> — same index and term means the same command.</li>
+            <li><b>State machine safety</b> — a committed index never changes command.</li>
+          </ul>
+          <p class="shortcuts">
+            <kbd>Space</kbd> play/pause · <kbd>S</kbd> step · <kbd>R</kbd> restart ·
+            <kbd>C</kbd> append entry
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Built by <a href="https://github.com/ajaybe-ops">Ajay Krishna M.</a></span>
+      <span class="dot">·</span>
+      <span>MIT licensed</span>
+      <span class="dot">·</span>
+      <span>seed <b id="seed">—</b></span>
+      <span class="dot">·</span>
+      <a href="https://github.com/ajaybe-ops/quorum">source</a>
+    </footer>
+
+    <noscript>
+      <p class="noscript">QUORUM needs JavaScript for the live simulation. The Raft core and tests
+        still run with Node: <code>npm test</code>.</p>
+    </noscript>
+
+    <script type="module" src="src/ui/app.js"></script>
+  </body>
+</html>

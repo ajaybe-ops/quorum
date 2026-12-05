@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live demo
+    url: https://ajaybe-ops.github.io/quorum/
+    about: Try the lab before filing an issue — the URL carries the seed and scenario.
+  - name: Architecture notes
+    url: https://github.com/ajaybe-ops/quorum/blob/main/docs/ARCHITECTURE.md
+    about: How the Raft core, simulator and renderer fit together.
+  - name: Security policy
+    url: https://github.com/ajaybe-ops/quorum/blob/main/SECURITY.md
+    about: Please report vulnerabilities privately, not as public issues.

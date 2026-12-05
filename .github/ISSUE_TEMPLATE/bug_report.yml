@@ -1,0 +1,90 @@
+name: Bug report
+description: Something behaves incorrectly in the lab or the simulator
+title: '[bug] '
+labels: ['bug', 'needs triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. QUORUM is deterministic, so the URL is usually enough to reproduce a problem.
+
+        Before filing, please check that the demo is served over HTTP (not `file://`) and that you are on the latest `main`.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the wrong behaviour.
+      placeholder: I cut the network at 2.6s and the leader still reported committed entries.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      placeholder: The minority leader should not be able to commit.
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Reproduction URL
+      description: The address bar contains `?seed=…&scenario=…` — that is the whole repro.
+      placeholder: https://ajaybe-ops.github.io/quorum/?seed=2614794045&scenario=partition
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Network split scenario
+        2. Wait for the first election
+        3. Click Append entry
+        4. …
+    validations:
+      required: true
+
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did you see it?
+      options:
+        - Live demo (GitHub Pages)
+        - Local demo (npm run serve)
+        - Test suite (npm test)
+        - Simulator used as a library
+        - Documentation
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, OS, Node version — whichever apply.
+      placeholder: Chrome 142 / Windows 11 / Node 24.21.0
+    validations:
+      required: false
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Console output
+      description: Paste any errors from the browser console or terminal.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: This is not a security issue (those go through the Security tab).
+          required: true

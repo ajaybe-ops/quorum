@@ -1,0 +1,10 @@
+# Normalise line endings in the repository to LF.
+* text=auto eol=lf
+
+# Binary assets are stored as-is.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
